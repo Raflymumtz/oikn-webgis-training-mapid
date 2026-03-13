@@ -1,0 +1,35 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [106.8272, -6.1751] },
+      "properties": {
+        "name": "Monumen Nasional",
+        "district_name": "Gambir",
+        "province_name": "DKI Jakarta",
+        "description": "Monumen peringatan kemerdekaan Indonesia."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [106.8227, -6.2088] },
+      "properties": {
+        "name": "Kota Tua Jakarta",
+        "district_name": "Taman Sari",
+        "province_name": "DKI Jakarta",
+        "description": "Kawasan cagar budaya dan wisata sejarah."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [116.8322, -1.2644] },
+      "properties": {
+        "name": "Titik Sampel Nusantara",
+        "district_name": "Penajam",
+        "province_name": "Kalimantan Timur",
+        "description": "Contoh data titik untuk WebGIS (data lain)."
+      }
+    }
+  ]
+}

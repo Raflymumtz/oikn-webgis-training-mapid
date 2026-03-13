@@ -1,0 +1,60 @@
+# Docker Compose untuk WebGIS - Final Task OIKN MapID
+# Komponen: PostGIS, GeoServer, (opsional) GeoNetwork, (opsional) Nginx
+# Jalankan: docker compose -f docker-compose.yaml up -d
+# Dengan opsional: docker compose -f docker-compose.yaml --profile optional up -d
+
+services:
+  # Database spasial (wajib)
+  db:
+    image: postgis/postgis:18-3.6
+    environment:
+      POSTGRES_DB: oikn_mapid
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1323537
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./data_postgis:/var/lib/postgresql
+      - ./backup_postgres_oikn_mapid.dump:/backup.dump
+
+  # GeoServer - server data geospasial (wajib)
+  geoserver:
+    image: docker.osgeo.org/geoserver:2.28.0
+    environment:
+      INSTALL_EXTENSIONS: true
+      STABLE_EXTENSIONS: vectortiles
+    ports:
+      - "8081:8080"
+    volumes:
+      - ./data:/opt/geoserver_data
+    depends_on:
+      - db
+
+  # Opsional: GeoNetwork - katalog metadata geospasial
+  geonetwork:
+    image: geonetwork/geonetwork:4.4.6
+    profiles:
+      - optional
+    ports:
+      - "8082:8080"
+    environment:
+      geonetwork.db.type: postgres
+      jdbc.host: db
+      jdbc.port: "5432"
+      jdbc.database: oikn_mapid
+      jdbc.username: postgres
+      jdbc.password: "1323537"
+    depends_on:
+      - db
+
+  # Opsional: Nginx - reverse proxy / web server
+  nginx:
+    image: nginx:alpine
+    profiles:
+      - optional
+    ports:
+      - "80:80"
+    volumes:
+      - ./frontend/dist:/usr/share/nginx/html:ro
+    depends_on:
+      - geoserver
